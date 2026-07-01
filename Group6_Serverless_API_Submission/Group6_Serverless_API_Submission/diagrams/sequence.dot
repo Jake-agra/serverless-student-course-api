@@ -1,0 +1,16 @@
+digraph G {
+rankdir=LR;
+graph [bgcolor="white", pad="0.3"];
+node [shape=box, style="rounded,filled", color="#2F5597", fillcolor="#EAF2F8", fontname="Arial", fontsize=16, penwidth=2];
+edge [color="#2F5597", penwidth=2, arrowsize=0.8];
+Client [label="Client"];
+Gateway [label="API Gateway"];
+Lambda [label="Lambda Function"];
+Dynamo [label="DynamoDB"];
+Client -> Gateway [label="HTTP Request"];
+Gateway -> Lambda [label="Invoke Function"];
+Lambda -> Dynamo [label="Read/Write Data"];
+Dynamo -> Lambda [label="Result"];
+Lambda -> Gateway [label="JSON Response"];
+Gateway -> Client [label="HTTP Response"];
+}

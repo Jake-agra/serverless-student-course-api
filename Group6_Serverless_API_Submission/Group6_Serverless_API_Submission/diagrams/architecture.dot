@@ -1,0 +1,18 @@
+digraph G {
+rankdir=LR;
+graph [bgcolor="white", pad="0.3", nodesep="0.7", ranksep="0.8"];
+node [shape=box, style="rounded,filled", color="#2F5597", fillcolor="#EAF2F8", fontname="Arial", fontsize=18, penwidth=2];
+edge [color="#2F5597", penwidth=2, arrowsize=0.8];
+Client [label="User / Postman
+Browser Request"];
+APIGW [label="Amazon API Gateway
+Public HTTP Endpoint"];
+Lambda [label="AWS Lambda
+Python Function"];
+DDB [label="Amazon DynamoDB
+STUDENT Table"];
+CW [label="Amazon CloudWatch
+Logs & Monitoring", fillcolor="#FFF2CC", color="#C55A11"];
+Client -> APIGW -> Lambda -> DDB;
+Lambda -> CW;
+}

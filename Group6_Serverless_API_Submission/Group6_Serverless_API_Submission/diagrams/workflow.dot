@@ -1,0 +1,25 @@
+digraph G {
+rankdir=TB;
+graph [bgcolor="white", pad="0.3", nodesep="0.5", ranksep="0.5"];
+node [shape=box, style="rounded,filled", color="#2F5597", fillcolor="#EAF2F8", fontname="Arial", fontsize=16, penwidth=2];
+edge [color="#2F5597", penwidth=2, arrowsize=0.8];
+Start [shape=oval, label="Start"];
+Req [label="Receive HTTP Request"];
+Decision [shape=diamond, label="Method?", fillcolor="#FFF2CC", color="#C55A11"];
+GET [label="GET
+Scan DynamoDB"];
+POST [label="POST
+Put Item"];
+PUT [label="PUT
+Update Item"];
+DELETE [label="DELETE
+Delete Item"];
+Resp [label="Return JSON Response"];
+End [shape=oval, label="End"];
+Start -> Req -> Decision;
+Decision -> GET [label="GET"];
+Decision -> POST [label="POST"];
+Decision -> PUT [label="PUT"];
+Decision -> DELETE [label="DELETE"];
+GET -> Resp; POST -> Resp; PUT -> Resp; DELETE -> Resp; Resp -> End;
+}
